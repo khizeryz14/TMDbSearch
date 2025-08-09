@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TMDb Movie Search</title>
+    <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+    <link href="[https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap](https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap)" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">TMDb Movie Search</h1>
+        <form id="search-form" method="POST" class="search-form" action="/search">
+            <input
+                type="text"
+                id="movie-input"
+                placeholder="Enter a movie title..."
+                name="title"
+                required
+                class="movie-input"
+            />
+            <button
+                type="submit"
+                class="search-button"
+            >
+                Search
+            </button>
+        </form>
+
+        <div id="movie-results" class="results-grid">
+            <% if (typeof error !== 'undefined' && error) { %>
+                <p class="error-text"><%= error %></p>
+            <% } else if (typeof movies !== 'undefined' && movies) { %>
+                <% if (movies.length > 0) { %>
+                    <% movies.forEach(movie => { %>
+                        <div class="movie-card">
+                            <div class="no-image">No Poster</div>
+                            <div class="movie-details">
+                                <h2><%= movie.title %></h2>
+                                <p>Release Date: <%= movie.release_date || 'N/A' %></p>
+                                <p class="overview"><%= movie.overview ? movie.overview.substring(0, 150) + '...' : 'No overview available.' %></p>
+                            </div>
+                        </div>
+                    <% }); %>
+                <% } else { %>
+                    <p class="no-results-text">No movies found. Try a different search term.</p>
+                <% } %>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>
+
